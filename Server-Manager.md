@@ -1,0 +1,1 @@
+This is the brand new Server Manager wiki, where the latest development notes 
