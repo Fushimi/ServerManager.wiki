@@ -1,3 +1,4 @@
 *** 2.1 - What are SUS & SM'c at all?
 *SUS* literally stands for ' *S* cheduled  *U* pdates  *S* ystem '.
 SUS provides the user with a wide variety of options to manage, handle and pull updates from a web-server.
+On the other hand, *SM'c* stands for ' *S* erver *M* anager *c* allback '. SM'c allows you to communicate between your game and server manager, this requires your own implementation which will be explained on later steps of this wiki.
