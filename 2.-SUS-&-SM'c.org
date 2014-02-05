@@ -16,8 +16,7 @@ In order to understand what is happening in the background of the process, we ne
 Communication between BYOND worlds, -ANY BYOND world-, is performed by `world/Topic()` in conjunction with `world.Export()`. Any communication must be hard-coded, meaning that calling `world.Export("SomeGameAddress?SomeTopic")` will have no effect if game's Topic does not handle that call.
 
 Server Manager has some pre-defined Topic handlers, and also Export calls to your game, and those are as follows:
-[DM]
-----
+#+BEGIN_EXAMPLE
 # world.Export() calls from Server Manager to your game.
 # Those are handled via world/Topic() within your game.
 
@@ -32,4 +31,4 @@ Server Manager has some pre-defined Topic handlers, and also Export calls to you
 
 "sm_shutdown_request" - Requests the master server to shutdown self. (Must be called from the actual game)
 "sm_reboot_request" - Requests the master server to reboot self. (Must be called from the actual game)
-----
+#+END_EXAMPLE
