@@ -1,16 +1,20 @@
 *** 2.1 - What are SUS & SM'c at all?
+#+BEGIN_QUOTE
 *SUS* literally stands for 'Scheduled Updates System'.
 SUS provides the user with a wide variety of options to manage, handle and pull updates from a web-server.
 I will not explain anything more about /SUS/ in this page, as it will need a more in-depth explanation than SM'c.
-
+#+END_QUOTE
+#+BEGIN_QUOTE
 On the other hand, *SM'c* stands for 'ServerManager callback'. SM'c allows you to communicate between your game and server manager, this requires your own implementation which will be explained on the following sections of this page. First things comes first, let's start by setting up SM'c.
+#+END_QUOTE
 
 *** 2.2 - SM'c: Setup
+#+BEGIN_QUOTE
 By this time you may be wondering how in hell will you setup SM'c without access to SM's source...
 Even if not, I will tell you this implementation is to be done within your game, the place to put it in is up to you unless it is specified so in this walk-through.
 
 Let's start by explaining the basics of SM'c:
-
+#+END_QUOTE
 *How does SM'c actually communicate with my game?*
 In order to understand what is happening in the background of the process, we need to understand how and when SM'c and your game communicates.
 Communication between BYOND worlds, -ANY BYOND world-, is performed by =world/Topic()= in conjunction with =world.Export()=. Any communication must be hard-coded, meaning that calling =world.Export("SomeGameAddress?SomeTopic")= will have no effect if game's Topic does not handle that call.
