@@ -1,4 +1,35 @@
 *** 2.1 - What are SUS & SM'c at all?
-*SUS* literally stands for ' *S* cheduled  *U* pdates  *S* ystem '.
+*SUS* literally stands for 'Scheduled Updates System'.
 SUS provides the user with a wide variety of options to manage, handle and pull updates from a web-server.
-On the other hand, *SM'c* stands for ' *S* erver *M* anager *c* allback '. SM'c allows you to communicate between your game and server manager, this requires your own implementation which will be explained on later steps of this wiki.
+I will not explain anything more about /SUS/ in this page, as it will need a more in-depth explanation than SM'c.
+
+On the other hand, *SM'c* stands for 'ServerManager callback'. SM'c allows you to communicate between your game and server manager, this requires your own implementation which will be explained on the following sections of this page. First things comes first, let's start by setting up SM'c.
+
+*** 2.2 - SM'c: Setup
+By this time you may be wondering how in hell will you setup SM'c without access to SM's source...
+Even if not, I will tell you this implementation is to be done within your game, the place to put it in is up to you unless it is specified so in this walk-through.
+
+Let's start by explaining the basics of SM'c:
+
+*How does SM'c actually communicate with my game?*
+In order to understand what is happening in the background of the process, we need to understand how and when SM'c and your game communicates.
+Communication between BYOND worlds, -ANY BYOND world-, is performed by `world/Topic()` in conjunction with `world.Export()`. Any communication must be hard-coded, meaning that calling `world.Export("SomeGameAddress?SomeTopic")` will have no effect if game's Topic does not handle that call.
+
+Server Manager has some pre-defined Topic handlers, and also Export calls to your game, and those are as follows:
+[DM]
+----
+# world.Export() calls from Server Manager to your game.
+# Those are handled via world/Topic() within your game.
+
+"sm_shutdown" - called when SM is about to shutdown your game.
+"sm_reboot" - called when SM is about to reboot your game.
+"sm_update" - When SUS is about to automatically update your game this is called.
+"sm_ready_to_update" - called when the game is ready to be updated manually with a downloaded package.
+
+
+# world/Topic() handlers for Server Manager.
+# These Topics are to be triggered from your game.
+
+"sm_shutdown_request" - Requests the master server to shutdown self. (Must be called from the actual game)
+"sm_reboot_request" - Requests the master server to reboot self. (Must be called from the actual game)
+----
