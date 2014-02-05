@@ -1,0 +1,3 @@
+*** 2.1 - What are SUS & SM'c at all?
+*SUS* literally stands for ' *S* cheduled  *U* pdates  *S* ystem '.
+SUS provides the user with a wide variety of options to manage, handle and pull updates from a web-server.
