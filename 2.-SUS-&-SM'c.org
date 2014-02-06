@@ -66,9 +66,9 @@ world/New()
 // Anyways if anyone that manages to read this variable with a decompiler, will be able to
 // read the variables itself as well.
 #+END_EXAMPLE
-
+#+END_QUOTE
 *2.2.3 - Speaking and Listening to the Master Server*
-
+#+BEGIN_QUOTE
 For now we will forgive about these two vars, before having our game 'speaks' to the master server, we will make it 'listen'. We will override =world/Topic()= to interpret Server Manager's messages:
 
 #+BEGIN_EXAMPLE
