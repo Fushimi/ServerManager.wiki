@@ -67,7 +67,9 @@ world/New()
 // read the variables itself as well.
 #+END_EXAMPLE
 
-For now we will forgive about these two vars, before having our game 'speak' to the master server, we will make it 'listen'. We will override =world/Topic()= to interpret Server Manager's messages:
+*2.2.3 - Speaking and Listening to the Master Server*
+
+For now we will forgive about these two vars, before having our game 'speaks' to the master server, we will make it 'listen'. We will override =world/Topic()= to interpret Server Manager's messages:
 
 #+BEGIN_EXAMPLE
 // In the same document, or anywhere in your code given your preference, overwrite world/Topic()
