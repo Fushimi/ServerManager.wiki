@@ -15,7 +15,7 @@ Even if not, I will tell you this implementation is to be done within your game,
 
 Let's start by explaining the basics of SM'c:
 #+END_QUOTE
-*How does SM'c actually communicate with my game?*
+*2.2.1 - How does SM'c actually communicate with my game?*
 
 #+BEGIN_QUOTE
 In order to understand what is happening in the background of the process, we need to understand how and when SM'c and your game communicates.
@@ -39,3 +39,74 @@ Server Manager has some pre-defined Topic handlers, and also Export calls to you
 "sm_shutdown_request" - Requests the master server to shutdown self. (Must be called from the actual game)
 "sm_reboot_request" - Requests the master server to reboot self. (Must be called from the actual game)
 #+END_EXAMPLE
+
+*2.2.2 - Gathering the data:*
+#+BEGIN_QUOTE
+Before we are actually able to communicate with Server Manager, we need to gather some needed data which's purpose is nothing than security and assertion.
+There are two variables that we must know, one is the server of our master server, the other is the master key.
+=The master server is the address to which we will be pointing our communication.=
+=The master key assures the master server we are not a fake message comparing both keys. A copy of the master key being held in server manager is sent to the game at start-up.=
+
+Now we can proceed to gather these two variables from =world.params=
+#+BEGIN_EXAMPLE
+// We will start off by declaring two new variables, MASTER_SERVER and MASTER_KEY. Those are self explanatory.
+
+var MASTER_SERVER, MASTER_KEY
+
+// Now we actually need to initialize these variables, and the data they must contain is easily gathered
+// from world.params
+
+world/New()
+	.=..()
+	if(params.len)
+		MASTER_SERVER = params["server"]
+		MASTER_KEY = params["masterkey"]
+		del params
+// del params actually deletes the params list. This is in-fact another security layer.
+// Anyways if anyone that manages to read this variable with a decompiler, will be able to
+// read the variables itself as well.
+#+END_EXAMPLE
+
+For now we will forgive about these two vars, before having our game 'speak' to the master server, we will make it 'listen'. We will override =world/Topic()= to interpret Server Manager's messages:
+
+#+BEGIN_EXAMPLE
+// In the same document, or anywhere in your code given your preference, overwrite world/Topic()
+world/Topic(topic,address,master,Keys)
+	switch(topic)
+		if("sm_shutdown")
+			world << "Hey am shutting down. Here i can save and stuff before shutdown success."
+			shutdown()
+
+
+		if("sm_reboot")
+			world << output("<b>\red ServerManager: \white Closing server...")
+			world.Reboot()
+
+		if("sm_update")
+			shutdown()
+
+		if("sm_ready_to_update")
+			world << "ServerManager: A new version of the game has been released. Consider updating."
+#+END_EXAMPLE
+
+If you are not a programmer you shouldn't be reading this, as you cannot implement this anyhow, so that's why I assume you are a programmer, therefore I also assume you are in no need to explain the above example.
+I might if it is requested.
+
+Now we have successfully configured *SM'c* to work with our game. But hey, remember those two variables we gathered a few minutes ago, and we haven't made use of yet? I wasn't going to leave you like this!
+We will now proceed to communicate, or to 'speak' with the master server.
+There are two requests you may pull as of now, =sm_shutdown_request= and =sm_reboot_request=.
+
+I will now explain to you why not only you should use the examples I am providing, but why they are beneficial for your game.
+The examples below are dependent on the master server to be executed. With pure code you would usually spawn your code or sleep it in the worst cases, before the world is shut down, server manager allows you to do this from SM itself. This benefits your game, because SM is a soft utility, it barely consumes RAM to be alive, and having all of your game's sleep/spawn procedures to rely on the server side, heightens your games' performance, although this is a bit insignificant, it is something after all.
+
+#+BEGIN_EXAMPLE
+/proc
+	rebootMyGame(timeout)return world.Export(MASTER_SERVER + "?action=sm_reboot_request&masterkey=[MASTER_KEY]&timeout=[timeout ? timeout : 0]")
+
+	closeMyGame(timeout)return world.Export(MASTER_SERVER + "?action=sm_shutdown_request&masterkey=[MASTER_KEY]&timeout=[timeout ? timeout : 0]")
+#+END_EXAMPLE
+
+Now we are done with *SM'c* and con move onto another thing.
+Thanks you for taking your time to read through this entire document, I exceeded myself with the documentation length but it was needed.
+You can now move to the *SUS* page... oh my god... *nods*
+#+END_QUOTE
