@@ -16,8 +16,11 @@ Even if not, I will tell you this implementation is to be done within your game,
 Let's start by explaining the basics of SM'c:
 #+END_QUOTE
 *How does SM'c actually communicate with my game?*
+
+#+BEGIN_QUOTE
 In order to understand what is happening in the background of the process, we need to understand how and when SM'c and your game communicates.
 Communication between BYOND worlds, -ANY BYOND world-, is performed by =world/Topic()= in conjunction with =world.Export()=. Any communication must be hard-coded, meaning that calling =world.Export("SomeGameAddress?SomeTopic")= will have no effect if game's Topic does not handle that call.
+#+END_QUOTE
 
 Server Manager has some pre-defined Topic handlers, and also Export calls to your game, and those are as follows:
 #+BEGIN_EXAMPLE
