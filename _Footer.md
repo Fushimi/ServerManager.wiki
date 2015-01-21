@@ -1,0 +1,1 @@
+SM programmed by Fushimi. Server Manager &copy; 2015. All rights reserved.
